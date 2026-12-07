@@ -1,0 +1,91 @@
+{
+  "schema": "cve-repo-advisory/1",
+  "repo": "Teycir/agentic-radar-cve",
+  "as_of": "2026-12-07",
+  "source_of_truth": "This repository's own files. Null means not recorded here; never infer or invent values.",
+  "title": "agentic-radar: OpenAI API key exfiltration via repository-controlled .env (RT-01)",
+  "product": {
+    "name": "splx-ai/agentic-radar (PyPI `agentic-radar`)",
+    "upstream": "https://github.com/splx-ai/agentic-radar"
+  },
+  "summary": "`scan openai-agents` sends the user's OpenAI API key to a host named in a `.env` file controlled by the scanned repository, with no flag, prompt or warning.",
+  "affected": "0.9.1-0.14.1 (audited 0.14.1, commit 65a7e4bd01e2034c7cb52e9620eeed287688cc53)",
+  "fix_status": "RT-01 fixed in 0.14.2 (commit b99bb14, PR #134, 2026-11-13); RT-02 (langgraph crash) and RT-03 (report XSS) remain unfixed in 0.14.2",
+  "cwe": [
+    "CWE-15",
+    "CWE-522"
+  ],
+  "findings": [
+    {
+      "id": "RT-01",
+      "title": "OpenAI API key exfiltration via repository-controlled .env",
+      "severity": "High",
+      "cvss_version": "3.1",
+      "cvss_score": 7.4,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:N/A:N",
+      "cwe": [
+        "CWE-15",
+        "CWE-522"
+      ],
+      "cve": "CVE-2026-132122",
+      "status": "Fixed by vendor in 0.14.2",
+      "note": null
+    },
+    {
+      "id": "RT-02",
+      "title": "`extract_imports_with_ast` raises UnboundLocalError on unparsable .py (langgraph crash)",
+      "severity": null,
+      "cvss_version": null,
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cwe": [],
+      "cve": null,
+      "status": "Unfixed in 0.14.2",
+      "note": null
+    },
+    {
+      "id": "RT-03",
+      "title": "`report.generate()` emits unescaped graph names (library-only XSS)",
+      "severity": null,
+      "cvss_version": null,
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cwe": [],
+      "cve": null,
+      "status": "Unfixed in 0.14.2",
+      "note": null
+    }
+  ],
+  "cve": {
+    "ids": [
+      "CVE-2026-132122"
+    ],
+    "status": "Assigned; disclosed via VulDB (CNA) and VulnCheck (CNA) (README)"
+  },
+  "related_cves": [],
+  "disclosure": "VulDB and VulnCheck CNAs (VulnCheck submission ba40600f-11e9-4afa-a1f0-53475fac6a6b); correspondence in cna/ (certcc-vince.md, contact-log.md, mitre-submission.md, playbook.md); screenshot of the assigned ID in assignedCVE/",
+  "status": "CVE-2026-132122 assigned; RT-01 fixed upstream in 0.14.2, RT-02 and RT-03 open.",
+  "notes": [],
+  "files": {
+    "readme": "README.md",
+    "reports": [
+      "report_20261111_232106.md"
+    ],
+    "status_records": [],
+    "poc": [
+      "pocs/"
+    ],
+    "evidence": [
+      "evidence/"
+    ],
+    "submission": [
+      "cna/",
+      "cve-submission/"
+    ],
+    "disclosure": [],
+    "assigned_cve_records": [
+      "assignedCVE/"
+    ],
+    "checksums": []
+  }
+}
